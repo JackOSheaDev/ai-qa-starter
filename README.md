@@ -156,3 +156,23 @@ npm run dev
 - **Protect the whole page** — gate the static assets too (not just `/ai`) with a
   login cookie, instead of a per-request password.
 - **Watch it live** — `npx wrangler tail` streams logs from the deployed Worker.
+
+## Helpful commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Run the app locally at http://localhost:8787 (auto-reloads on save) |
+| `npm run deploy` | Deploy to your `*.workers.dev` URL |
+| `npx wrangler tail` | Stream live logs from the **deployed** Worker — hit the URL to see traffic (not local dev) |
+| `npx wrangler secret put ACCESS_PASSWORD` | Set an encrypted secret on the deployed Worker (the prod password) |
+| `npx wrangler secret list` | List the secrets set on the deployed Worker |
+| `npx wrangler secret delete ACCESS_PASSWORD` | Remove a secret |
+| `npm run cf-typegen` | Regenerate types after editing bindings/vars (runs `wrangler types`) |
+| `npx wrangler deploy --dry-run` | Validate config + build the Worker without deploying |
+| `npx wrangler whoami` | Show which Cloudflare account you're logged into |
+| `npx wrangler login` / `npx wrangler logout` | Sign in / sign out |
+| `npx wrangler delete` | Delete the Worker from your Cloudflare account |
+
+> **Local vs production secrets:** for local dev, put secrets in a `.dev.vars` file
+> (e.g. `ACCESS_PASSWORD = "let-me-in"`). `wrangler secret put` is for the deployed
+> Worker. Neither is ever committed to git.
