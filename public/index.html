@@ -18,8 +18,9 @@
         id="password"
         type="password"
         class="password"
-        placeholder="Password (only needed once the app is locked)"
+        placeholder="Password"
         autocomplete="off"
+        hidden
       />
 
       <div class="input-row">
@@ -42,6 +43,14 @@
         .then((text) => (document.getElementById("heading").textContent = text))
         .catch(() => (document.getElementById("heading").textContent = "Edge AI Q&A"));
 
+      // Show the password box only if the Worker says a password is configured.
+      fetch("/config")
+        .then((r) => r.json())
+        .then((cfg) => {
+          if (cfg.requiresPassword) password.hidden = false;
+        })
+        .catch(() => {});
+
       button.addEventListener("click", () => {
         button.disabled = true;
         response.className = "";
@@ -60,6 +69,8 @@
             if (data.error) {
               response.className = "error";
               response.textContent = "⚠️ " + data.error;
+              // If we got locked out, make sure the password box is visible.
+              if (/password/i.test(data.error)) password.hidden = false;
             } else {
               response.textContent = data.response;
             }

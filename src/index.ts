@@ -20,6 +20,11 @@ export default {
       return new Response("Ask the edge AI a question 🌍");
     }
 
+    // Tells the page whether to show the password box (true once a secret is set).
+    if (url.pathname === "/config") {
+      return Response.json({ requiresPassword: Boolean(env.ACCESS_PASSWORD) });
+    }
+
     // The Q&A endpoint. It refuses to work until the config is complete.
     if (url.pathname === "/ai" && request.method === "POST") {
       const { prompt, password } = (await request.json()) as {

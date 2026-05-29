@@ -93,9 +93,9 @@ worldwide — no servers, no regions, no scaling config.
 
 ## Step 4 (optional) — lock it behind a password 🔒
 
-See the **password box** on the page? It's been doing nothing — the app is open
-until you give it a password to check against. That password is a **secret**, and
-unlike `[vars]`, **secrets never go in `wrangler.toml` and never get committed.**
+Right now the app is open — there's no password box on the page. Give it a password
+(a **secret**) and a password box appears. Unlike `[vars]`, **secrets never go in
+`wrangler.toml` and never get committed.**
 
 **Local dev:** create a file named `.dev.vars` in the project root:
 
@@ -103,9 +103,9 @@ unlike `[vars]`, **secrets never go in `wrangler.toml` and never get committed.*
 ACCESS_PASSWORD = "let-me-in"
 ```
 
-Restart the dev server. Now asking a question returns *"This app is
-password-protected."* — until you type `let-me-in` in the password box.
-(`.dev.vars` is in `.gitignore`, so your password is never committed.)
+Restart the dev server and reload the page — a **password box now appears**. Asking
+without it returns *"This app is password-protected."*; type `let-me-in` and it
+works. (`.dev.vars` is in `.gitignore`, so your password is never committed.)
 
 **In production:** set it as a real encrypted secret instead —
 
