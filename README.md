@@ -91,6 +91,37 @@ worldwide — no servers, no regions, no scaling config.
 
 ---
 
+## Step 4 (optional) — lock it behind a password 🔒
+
+See the **password box** on the page? It's been doing nothing — the app is open
+until you give it a password to check against. That password is a **secret**, and
+unlike `[vars]`, **secrets never go in `wrangler.toml` and never get committed.**
+
+**Local dev:** create a file named `.dev.vars` in the project root:
+
+```
+ACCESS_PASSWORD = "let-me-in"
+```
+
+Restart the dev server. Now asking a question returns *"This app is
+password-protected."* — until you type `let-me-in` in the password box.
+(`.dev.vars` is in `.gitignore`, so your password is never committed.)
+
+**In production:** set it as a real encrypted secret instead —
+
+```bash
+npx wrangler secret put ACCESS_PASSWORD
+```
+
+Wrangler prompts for the value and stores it encrypted on Cloudflare. It never
+appears in your code, your config, or your git history.
+
+> **Vars vs secrets:** `[vars]` are plain config in `wrangler.toml` (fine to commit).
+> Secrets are set out-of-band and stay encrypted — use them for passwords, API keys,
+> and tokens.
+
+---
+
 ## Stuck? Jump to the finished version
 
 ```bash
@@ -112,6 +143,8 @@ npm run dev
   (`env.AI`) → the call itself. Each guard returns a helpful `{ error }` the page
   shows you.
 - **`env.AI.run(...)`** calls a real LLM in one line.
+- An **optional password gate** checks a secret (`env.ACCESS_PASSWORD`) before
+  answering — dormant until you set the secret (Step 4).
 
 ## Want to go further? (demo ideas)
 
@@ -121,6 +154,6 @@ npm run dev
   history each time.
 - **Move the system prompt into `[vars]`** — show how config changes behaviour with
   no code change.
-- **Add a secret** — `npx wrangler secret put MY_KEY` and show how secrets differ
-  from vars.
+- **Protect the whole page** — gate the static assets too (not just `/ai`) with a
+  login cookie, instead of a per-request password.
 - **Watch it live** — `npx wrangler tail` streams logs from the deployed Worker.

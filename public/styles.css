@@ -42,6 +42,21 @@ h1 {
   font-size: 0.85em;
 }
 
+.password {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.15s;
+}
+
+.password:focus {
+  border-color: #4f46e5;
+}
+
 .input-row {
   display: flex;
   gap: 0.5rem;

@@ -6,6 +6,7 @@ export interface Env {
   ASSETS: Fetcher;
   AI?: Ai; // undefined until you add the [ai] binding (STEP 2)
   AI_ENABLED?: string; // undefined until you add the [vars] flag (STEP 1)
+  ACCESS_PASSWORD?: string; // undefined until you add a secret (STEP 4, optional)
 }
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct";
@@ -21,6 +22,20 @@ export default {
 
     // The Q&A endpoint. It refuses to work until the config is complete.
     if (url.pathname === "/ai" && request.method === "POST") {
+      const { prompt, password } = (await request.json()) as {
+        prompt?: string;
+        password?: string;
+      };
+
+      // ── PASSWORD GATE (optional capstone) ── active only once an
+      // ACCESS_PASSWORD secret exists. No secret = the app is open to everyone.
+      if (env.ACCESS_PASSWORD && password !== env.ACCESS_PASSWORD) {
+        return Response.json(
+          { error: "This app is password-protected. Enter the correct password to continue." },
+          { status: 401 },
+        );
+      }
+
       // ── STAGE 1 ── Is the feature switched on? (a config variable)
       if (env.AI_ENABLED !== "true") {
         return Response.json(
@@ -37,14 +52,12 @@ export default {
         );
       }
 
-      const { prompt } = (await request.json()) as { prompt: string };
-
       // ── STAGE 3 ── The real call. Works once you're logged in to Cloudflare.
       try {
         const result = await env.AI.run(MODEL, {
           messages: [
             { role: "system", content: "You are a helpful assistant. Keep responses concise." },
-            { role: "user", content: prompt },
+            { role: "user", content: prompt ?? "" },
           ],
         });
         return Response.json(result);

@@ -14,6 +14,14 @@
         goes to a Worker, which asks an AI model running on Cloudflare's edge.
       </p>
 
+      <input
+        id="password"
+        type="password"
+        class="password"
+        placeholder="Password (only needed once the app is locked)"
+        autocomplete="off"
+      />
+
       <div class="input-row">
         <input id="user-prompt" type="text" placeholder="Ask a question…" autocomplete="off" />
         <button id="button" type="button">Ask</button>
@@ -25,6 +33,7 @@
     <script>
       const button = document.getElementById("button");
       const input = document.getElementById("user-prompt");
+      const password = document.getElementById("password");
       const response = document.getElementById("response");
 
       // Heading text comes from the Worker's GET /message route.
@@ -41,12 +50,13 @@
         fetch("/ai", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: input.value }),
+          // The password is sent too — the Worker ignores it until a secret is set.
+          body: JSON.stringify({ prompt: input.value, password: password.value }),
         })
           .then((r) => r.json())
           .then((data) => {
             // The backend returns either { response } on success or { error }
-            // with instructions for the next thing to fix.
+            // with a hint about the next thing to fix.
             if (data.error) {
               response.className = "error";
               response.textContent = "⚠️ " + data.error;
