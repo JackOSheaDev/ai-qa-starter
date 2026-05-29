@@ -86,7 +86,7 @@ export default {
         return Response.json(result);
       } catch {
         return Response.json(
-          { error: "Couldn't reach Workers AI. (See the troubleshooting notes in the follow-along guide.)" },
+          { error: "Couldn't reach Workers AI. Make sure you ran `wrangler login` (see Prerequisites)." },
           { status: 502 },
         );
       }

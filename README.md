@@ -14,6 +14,13 @@ your browser  →  Cloudflare Worker  →  Workers AI (Llama 3.1)
 
 - A free Cloudflare account: https://dash.cloudflare.com/sign-up
 - Node.js v18+ (`node --version`)
+- Log in to Cloudflare once from your terminal:
+
+  ```bash
+  npx wrangler login
+  ```
+
+  Workers AI runs on real Cloudflare hardware even in local dev, so do this up front.
 
 ## Setup (2 commands)
 
@@ -62,17 +69,6 @@ Restart (`Ctrl+C`, then `npm run dev`) and ask again.
 
 > **Bindings** are how a Worker reaches Cloudflare services — no API keys, no
 > connection strings. This one shows up in code as `env.AI`.
-
-### ❌ Error 3 — "Couldn't reach Workers AI" (if it appears)
-
-Workers AI runs on real Cloudflare hardware even in local dev, so you need to be
-logged in:
-
-```bash
-npx wrangler login
-```
-
-Approve it in the browser, restart the dev server, and ask again.
 
 ### ✅ Success
 
