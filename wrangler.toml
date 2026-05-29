@@ -12,8 +12,3 @@ binding = "ASSETS"
 # Run the app, click "Ask", and the page will tell you what's wrong.
 # The fix for each step is in README.md.
 # ─────────────────────────────────────────────────────────────────────────────
-[vars]
-AI_ENABLED = "true"
-
-[ai]
-binding = "AI"
