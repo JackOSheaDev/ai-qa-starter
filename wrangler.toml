@@ -8,9 +8,7 @@ directory = "public"
 binding = "ASSETS"
 
 # ─────────────────────────────────────────────────────────────────────────────
-# The app starts here — on purpose, the AI parts are MISSING.
-# Run it, click "Ask", and the page will tell you what to add next.
-# Follow the steps in README.md. You'll add two things below:
-#   STEP 1 → a [vars] block (the feature flag)
-#   STEP 2 → an [ai] block  (the binding)
+# Heads up: the AI configuration is intentionally incomplete.
+# Run the app, click "Ask", and the page will tell you what's wrong.
+# The fix for each step is in README.md.
 # ─────────────────────────────────────────────────────────────────────────────

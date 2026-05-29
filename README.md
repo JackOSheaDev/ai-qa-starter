@@ -2,8 +2,8 @@
 
 A tiny app that answers your questions using an AI model running on Cloudflare's
 global network. The frontend and backend are **already written**. Your job is to
-turn the AI on by adding two small bits of config — and the app tells you exactly
-what to add at each step.
+turn the AI on by adding two small bits of config. The app tells you *what's wrong*
+at each step — this guide tells you how to fix it.
 
 ```
 your browser  →  Cloudflare Worker  →  Workers AI (Llama 3.1)
@@ -33,7 +33,7 @@ It won't work yet. That's the point — follow the errors. 👇
 You won't touch the code. You'll add config to `wrangler.toml`, restart, and watch
 each error clear.
 
-### ❌ Error 1 — "AI is switched off"
+### ❌ Error 1 — "AI features are switched off for this Worker"
 
 The backend checks a **feature flag** before doing anything. Add it to the bottom of
 `wrangler.toml`:
@@ -48,7 +48,7 @@ Stop the dev server (`Ctrl+C`) and run `npm run dev` again. Ask another question
 > **`[vars]`** are plain config values your Worker reads as `env.AI_ENABLED`. Great
 > for feature flags and non-secret settings.
 
-### ❌ Error 2 — "there is no AI binding"
+### ❌ Error 2 — "isn't connected to the AI service yet"
 
 The feature is on, but the Worker has no connection to the AI service. Add the
 **binding** to `wrangler.toml`:

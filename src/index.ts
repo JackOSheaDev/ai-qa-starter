@@ -24,10 +24,7 @@ export default {
       // ── STAGE 1 ── Is the feature switched on? (a config variable)
       if (env.AI_ENABLED !== "true") {
         return Response.json(
-          {
-            error:
-              'AI is switched off. In wrangler.toml add:\n\n[vars]\nAI_ENABLED = "true"\n\n…then restart the dev server.',
-          },
+          { error: "AI features are switched off for this Worker. (See Step 1 of the follow-along guide.)" },
           { status: 503 },
         );
       }
@@ -35,10 +32,7 @@ export default {
       // ── STAGE 2 ── Is the AI service actually bound to this Worker? (a binding)
       if (!env.AI) {
         return Response.json(
-          {
-            error:
-              "The feature is on, but there is no AI binding. In wrangler.toml add:\n\n[ai]\nbinding = \"AI\"\n\n…then restart the dev server.",
-          },
+          { error: "AI is switched on, but this Worker isn't connected to the AI service yet. (See Step 2 of the follow-along guide.)" },
           { status: 500 },
         );
       }
@@ -56,7 +50,7 @@ export default {
         return Response.json(result);
       } catch {
         return Response.json(
-          { error: "Couldn't reach Workers AI. Run `npx wrangler login`, then restart the dev server." },
+          { error: "Couldn't reach Workers AI. (See the troubleshooting notes in the follow-along guide.)" },
           { status: 502 },
         );
       }
