@@ -7,8 +7,10 @@ compatibility_date = "2025-05-29"
 directory = "public"
 binding = "ASSETS"
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Heads up: the AI configuration is intentionally incomplete.
-# Run the app, click "Ask", and the page will tell you what's wrong.
-# The fix for each step is in README.md.
-# ─────────────────────────────────────────────────────────────────────────────
+# STEP 1 — the feature flag the backend checks (read as env.AI_ENABLED).
+[vars]
+AI_ENABLED = "true"
+
+# STEP 2 — the binding that connects this Worker to Workers AI (used as env.AI).
+[ai]
+binding = "AI"
