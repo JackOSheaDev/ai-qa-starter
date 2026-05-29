@@ -1,0 +1,16 @@
+name = "ai-qa-starter"
+main = "src/index.ts"
+compatibility_date = "2025-05-29"
+
+# Serve everything in /public as static files (the web page + styles).
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# The app starts here — on purpose, the AI parts are MISSING.
+# Run it, click "Ask", and the page will tell you what to add next.
+# Follow the steps in README.md. You'll add two things below:
+#   STEP 1 → a [vars] block (the feature flag)
+#   STEP 2 → an [ai] block  (the binding)
+# ─────────────────────────────────────────────────────────────────────────────

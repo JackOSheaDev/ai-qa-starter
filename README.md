@@ -1,0 +1,126 @@
+# Edge AI Q&A — Follow-Along Starter ⚡
+
+A tiny app that answers your questions using an AI model running on Cloudflare's
+global network. The frontend and backend are **already written**. Your job is to
+turn the AI on by adding two small bits of config — and the app tells you exactly
+what to add at each step.
+
+```
+your browser  →  Cloudflare Worker  →  Workers AI (Llama 3.1)
+   ask a Q         routes + guards      the actual model
+```
+
+## Prerequisites
+
+- A free Cloudflare account: https://dash.cloudflare.com/sign-up
+- Node.js v18+ (`node --version`)
+
+## Setup (2 commands)
+
+```bash
+npm install
+npm run dev
+```
+
+Open **http://localhost:8787** — you'll see the page. Type a question, hit **Ask**.
+
+It won't work yet. That's the point — follow the errors. 👇
+
+---
+
+## The walkthrough: follow the errors
+
+You won't touch the code. You'll add config to `wrangler.toml`, restart, and watch
+each error clear.
+
+### ❌ Error 1 — "AI is switched off"
+
+The backend checks a **feature flag** before doing anything. Add it to the bottom of
+`wrangler.toml`:
+
+```toml
+[vars]
+AI_ENABLED = "true"
+```
+
+Stop the dev server (`Ctrl+C`) and run `npm run dev` again. Ask another question.
+
+> **`[vars]`** are plain config values your Worker reads as `env.AI_ENABLED`. Great
+> for feature flags and non-secret settings.
+
+### ❌ Error 2 — "there is no AI binding"
+
+The feature is on, but the Worker has no connection to the AI service. Add the
+**binding** to `wrangler.toml`:
+
+```toml
+[ai]
+binding = "AI"
+```
+
+Restart (`Ctrl+C`, then `npm run dev`) and ask again.
+
+> **Bindings** are how a Worker reaches Cloudflare services — no API keys, no
+> connection strings. This one shows up in code as `env.AI`.
+
+### ❌ Error 3 — "Couldn't reach Workers AI" (if it appears)
+
+Workers AI runs on real Cloudflare hardware even in local dev, so you need to be
+logged in:
+
+```bash
+npx wrangler login
+```
+
+Approve it in the browser, restart the dev server, and ask again.
+
+### ✅ Success
+
+You get a real answer, generated at the edge. 🎉
+
+---
+
+## Deploy it to the world 🌍
+
+```bash
+npm run deploy
+```
+
+Wrangler prints a live `*.workers.dev` URL. Same app, now running in 300+ locations
+worldwide — no servers, no regions, no scaling config.
+
+---
+
+## Stuck? Jump to the finished version
+
+```bash
+git stash          # park your changes (optional)
+git checkout solution
+npm run dev
+```
+
+`git checkout main` takes you back to the starter.
+
+---
+
+## How it works (the 30-second version)
+
+- **`[assets]`** serves `index.html` + `styles.css` straight from the edge — those
+  requests never run your code.
+- `/message` and `/ai` don't match a file, so they hit the Worker.
+- The Worker **guards** the AI call: feature flag (`env.AI_ENABLED`) → binding
+  (`env.AI`) → the call itself. Each guard returns a helpful `{ error }` the page
+  shows you.
+- **`env.AI.run(...)`** calls a real LLM in one line.
+
+## Want to go further? (demo ideas)
+
+- **Swap the model** — change `MODEL` in `src/index.ts` (see the
+  [model catalog](https://developers.cloudflare.com/workers-ai/models/)).
+- **Make it a chat** — keep an array of messages in the browser and send the whole
+  history each time.
+- **Move the system prompt into `[vars]`** — show how config changes behaviour with
+  no code change.
+- **Add a secret** — `npx wrangler secret put MY_KEY` and show how secrets differ
+  from vars.
+- **Watch it live** — `npx wrangler tail` streams logs from the deployed Worker.

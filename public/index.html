@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edge AI Q&A</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="heading">Loading…</h1>
+      <p class="subtitle">
+        This page is a static file served from <code>public/</code>. Your question
+        goes to a Worker, which asks an AI model running on Cloudflare's edge.
+      </p>
+
+      <div class="input-row">
+        <input id="user-prompt" type="text" placeholder="Ask a question…" autocomplete="off" />
+        <button id="button" type="button">Ask</button>
+      </div>
+
+      <output id="response" for="button"></output>
+    </div>
+
+    <script>
+      const button = document.getElementById("button");
+      const input = document.getElementById("user-prompt");
+      const response = document.getElementById("response");
+
+      // Heading text comes from the Worker's GET /message route.
+      fetch("/message")
+        .then((r) => r.text())
+        .then((text) => (document.getElementById("heading").textContent = text))
+        .catch(() => (document.getElementById("heading").textContent = "Edge AI Q&A"));
+
+      button.addEventListener("click", () => {
+        button.disabled = true;
+        response.className = "";
+        response.innerHTML = '<span class="spinner"></span>';
+
+        fetch("/ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: input.value }),
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            // The backend returns either { response } on success or { error }
+            // with instructions for the next thing to fix.
+            if (data.error) {
+              response.className = "error";
+              response.textContent = "⚠️ " + data.error;
+            } else {
+              response.textContent = data.response;
+            }
+          })
+          .catch(() => {
+            response.className = "error";
+            response.textContent = "Something went wrong. Please try again.";
+          })
+          .finally(() => (button.disabled = false));
+      });
+    </script>
+  </body>
+</html>
