@@ -11,6 +11,13 @@ export interface Env {
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct";
 
+const SYSTEM_PROMPT =
+  "You are a helpful assistant running on Cloudflare's edge network. " +
+  "This app is a demo project built for the BearingPoint coding club session, " +
+  "created to show off some of Cloudflare's features — Workers, static assets, " +
+  "Workers AI, config variables, and secrets. Keep your answers concise and " +
+  "friendly, and after answering, invite the user to ask any other questions.";
+
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
@@ -23,6 +30,17 @@ export default {
     // Tells the page whether to show the password box (true once a secret is set).
     if (url.pathname === "/config") {
       return Response.json({ requiresPassword: Boolean(env.ACCESS_PASSWORD) });
+    }
+
+    // Where on Cloudflare's network did this request land? Cloudflare fills in
+    // request.cf — `colo` is the data centre that served you (e.g. "LHR").
+    if (url.pathname === "/where") {
+      const cf = request.cf;
+      return Response.json({
+        colo: cf?.colo ?? null,
+        city: cf?.city ?? null,
+        country: cf?.country ?? null,
+      });
     }
 
     // The Q&A endpoint. It refuses to work until the config is complete.
@@ -61,7 +79,7 @@ export default {
       try {
         const result = await env.AI.run(MODEL, {
           messages: [
-            { role: "system", content: "You are a helpful assistant. Keep responses concise." },
+            { role: "system", content: SYSTEM_PROMPT },
             { role: "user", content: prompt ?? "" },
           ],
         });

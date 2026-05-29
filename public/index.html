@@ -14,6 +14,8 @@
         goes to a Worker, which asks an AI model running on Cloudflare's edge.
       </p>
 
+      <p id="edge-banner" class="banner" hidden></p>
+
       <input
         id="password"
         type="password"
@@ -35,6 +37,7 @@
       const button = document.getElementById("button");
       const input = document.getElementById("user-prompt");
       const password = document.getElementById("password");
+      const banner = document.getElementById("edge-banner");
       const response = document.getElementById("response");
 
       // Heading text comes from the Worker's GET /message route.
@@ -48,6 +51,17 @@
         .then((r) => r.json())
         .then((cfg) => {
           if (cfg.requiresPassword) password.hidden = false;
+        })
+        .catch(() => {});
+
+      // Show which Cloudflare data centre served this request.
+      fetch("/where")
+        .then((r) => r.json())
+        .then((geo) => {
+          if (!geo.colo) return;
+          const place = geo.city ? ` near ${geo.city}, ${geo.country}` : "";
+          banner.textContent = `⚡ Served from Cloudflare data centre ${geo.colo}${place}`;
+          banner.hidden = false;
         })
         .catch(() => {});
 

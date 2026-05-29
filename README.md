@@ -143,6 +143,9 @@ npm run dev
   (`env.AI`) → the call itself. Each guard returns a helpful `{ error }` the page
   shows you.
 - **`env.AI.run(...)`** calls a real LLM in one line.
+- **`/where`** reads `request.cf` and the page shows which Cloudflare data centre
+  served you — proof the code ran close to you. (Shows up once deployed; local dev
+  may not have a location.)
 - An **optional password gate** checks a secret (`env.ACCESS_PASSWORD`) before
   answering — dormant until you set the secret (Step 4).
 
