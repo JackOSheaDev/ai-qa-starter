@@ -9,7 +9,10 @@ export interface Env {
   ACCESS_PASSWORD?: string; // undefined until you add a secret (STEP 4, optional)
 }
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+// Typing MODEL as `keyof AiModels | (string & {})` makes your editor autocomplete
+// every Workers AI model, while still allowing newer ones the types haven't caught
+// up with. Try other options here — e.g. "@cf/meta/llama-3.3-70b-instruct-fp8-fast".
+const MODEL: keyof AiModels | (string & {}) = "@cf/meta/llama-3.1-8b-instruct";
 
 const SYSTEM_PROMPT =
   "You are a helpful assistant running on Cloudflare's edge network. " +
